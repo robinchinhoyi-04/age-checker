@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Checker 🚀</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #9b797a, #c38371, #a18cd1, #fbc2eb);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            color: #180449;
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+
+        button {
+            background-color: #1319d4;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ae197f;
+        }
+
+        #output {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            min-height: 1.5em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Age Checker 🚀</h1>
+    <button onclick="checkAge()">Start Check</button>
+    <div id="output"></div>
+</div>
+
+<script>
+    function checkAge() {
+        let userInput = prompt("Please enter your age:");
+        let display = document.getElementById('output');
+
+        if (userInput === null) return; 
+
+        let age = Number(userInput);
+
+        if (isNaN(age) || userInput === "") {
+            display.innerText = "❌ That's not a valid number!";
+        } else if (age < 0) {
+            display.innerText = "🤔 Age can't be negative!";
+        } else if (age < 13) {
+            display.innerText = "👶 You're a child!";
+        } else if (age < 20) {
+            display.innerText = "😎 You're a teenager!";
+        } else if (age < 65) {
+            display.innerText = "🧑 You're an adult!";
+        } else {
+            display.innerText = "🧓 You're a senior citizen!";
+        }
+    }
+</script>
+
+</body>
+</html>
